@@ -73,7 +73,7 @@
 
 The easiest way to install DataVault Pro is to use the ready‑made model from the Roblox library.
 
-1. Go to the model link: **[INSERT MODEL LINK HERE]**
+1. Go to the model link: **https://create.roblox.com/dashboard/creations/store/139972737359660/configure**
 2. On the model page, click the **Get** button.
 3. Open your project in Roblox Studio.
 4. Open the **Toolbox** (View → Toolbox).
