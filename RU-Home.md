@@ -1,9 +1,9 @@
-# DataVault Pro – Official Documentation
+# DataVault Pro – Официальная документация
 
-**DataVault Pro** is a professional data management module for Roblox that provides a reliable, secure, and high‑performance solution for working with DataStore. It automates profile loading and saving, client synchronization, data validation, and protection against abuse.
+**DataVault Pro** – это профессиональный модуль для управления данными в Roblox, предоставляющий надёжное, безопасное и производительное решение для работы с DataStore. Он автоматизирует загрузку и сохранение профилей игроков, синхронизацию с клиентом, валидацию данных и защиту от злоупотреблений.
 
-> **Module location:** `ReplicatedStorage → DefaultVault Pro → LibrarySettings`  
-> After installation, access the module via:
+> **Расположение модуля:** `ReplicatedStorage → DefaultVault Pro → LibrarySettings`  
+> После установки доступ к модулю осуществляется через:
 > 
 > ```lua
 > local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
@@ -11,208 +11,208 @@
 
 ---
 
-## Table of Contents
+## Содержание
 
-1. [Features](#features)
-2. [Installation](#installation)  
-   2.1. [Installation via Roblox Library Model](#installation-via-roblox-library-model)  
-   2.2. [Manual Installation (Code Copy)](#manual-installation-code-copy)  
-   2.3. [Studio Configuration](#studio-configuration)
-3. [Core Concepts](#core-concepts)  
-   3.1. [Player Profiles](#player-profiles)  
-   3.2. [Global Objects](#global-objects)  
-   3.3. [Path Notation](#path-notation)  
-   3.4. [Auto‑Save](#auto‑save)  
-   3.5. [Validators](#validators)  
+1. [Возможности](#возможности)
+2. [Установка](#установка)  
+   2.1. [Установка через модель из библиотеки Roblox](#установка-через-модель-из-библиотеки-roblox)  
+   2.2. [Ручная установка (копирование кода)](#ручная-установка-копирование-кода)  
+   2.3. [Настройка студии](#настройка-студии)
+3. [Основные концепции](#основные-концепции)  
+   3.1. [Профили игроков](#профили-игроков)  
+   3.2. [Глобальные объекты](#глобальные-объекты)  
+   3.3. [Пути (path)](#пути-path)  
+   3.4. [Автосохранение](#автосохранение)  
+   3.5. [Валидаторы](#валидаторы)  
    3.6. [Rate Limit](#rate-limit)  
-   3.7. [Asynchronous Saving](#asynchronous-saving)
-4. [Server API](#server-api)  
-   4.1. [Global Functions](#global-functions)  
-   4.2. [Object Methods](#object-methods)
-5. [Client API](#client-api)  
-   5.1. [Data Access Functions](#data-access-functions)  
-   5.2. [Subscribing to Changes](#subscribing-to-changes)  
-   5.3. [Sending Requests](#sending-requests)
-6. [Usage Examples](#usage-examples)  
-   6.1. [Basic Player Profile](#basic-player-profile)  
-   6.2. [Inventory and Quests](#inventory-and-quests)  
-   6.3. [Global Admin List](#global-admin-list)  
-   6.4. [Validation and Protection](#validation-and-protection)  
-   6.5. [Working with Arrays and Sets](#working-with-arrays-and-sets)
-7. [Security and Performance](#security-and-performance)
-8. [Frequently Asked Questions (FAQ)](#frequently-asked-questions-faq)
-9. [Contributing](#contributing)
-10. [Conclusion](#conclusion)
+   3.7. [Асинхронное сохранение](#асинхронное-сохранение)
+4. [Серверное API](#серверное-api)  
+   4.1. [Глобальные функции](#глобальные-функции)  
+   4.2. [Методы объектов](#методы-объектов)
+5. [Клиентское API](#клиентское-api)  
+   5.1. [Функции для работы с данными](#функции-для-работы-с-данными)  
+   5.2. [Подписка на изменения](#подписка-на-изменения)  
+   5.3. [Отправка запросов](#отправка-запросов)
+6. [Примеры использования](#примеры-использования)  
+   6.1. [Базовый профиль игрока](#базовый-профиль-игрока)  
+   6.2. [Инвентарь и квесты](#инвентарь-и-квесты)  
+   6.3. [Глобальный список администраторов](#глобальный-список-администраторов)  
+   6.4. [Валидация и защита](#валидация-и-защита)  
+   6.5. [Работа с массивами и множествами](#работа-с-массивами-и-множествами)
+7. [Безопасность и производительность](#безопасность-и-производительность)
+8. [Часто задаваемые вопросы (FAQ)](#часто-задаваемые-вопросы-faq)
+9. [Участие в разработке](#участие-в-разработке)
+10. [Заключение](#заключение)
 
 ---
 
-## Features
+## Возможности
 
-- **Automatic Loading and Saving** – player data loads on first access and saves on exit or change.
-- **Global Data** – server‑wide objects (settings, leaderboards, lists).
-- **Dot Notation** – convenient access to nested fields: `"stats.gold"`, `"inventory.items.2.name"`.
-- **Flexible Auto‑Save** – can be enabled or disabled per object.
-- **Validators** – register functions that check values before writing (e.g., preventing negative gold).
-- **Rate Limit** – protection against spam: no more than 10 requests per second per action type from a single client.
-- **Asynchronous Saving** – save operations are queued, not blocking the server.
-- **Client Synchronization** – subscribe to changes and instantly update UI.
-- **Security** – all data changes occur only on the server; the client only sends requests.
+- **Автоматическая загрузка и сохранение** – данные игроков загружаются при первом обращении и сохраняются при выходе или изменении.
+- **Глобальные данные** – объекты, общие для всего сервера (настройки, лидерборды, списки).
+- **Точечная нотация** – удобный доступ к вложенным полям: `"stats.gold"`, `"inventory.items.2.name"`.
+- **Гибкое автосохранение** – возможность отключать автоматическое сохранение для отдельных объектов.
+- **Валидаторы** – регистрируемые функции, проверяющие значения перед записью (например, запрет отрицательного золота).
+- **Rate Limit** – защита от спама: не более 10 запросов в секунду на каждый тип действия с одного клиента.
+- **Асинхронное сохранение** – операции сохранения ставятся в очередь, не блокируя сервер.
+- **Клиентская синхронизация** – подписка на изменения и мгновенное обновление пользовательского интерфейса.
+- **Безопасность** – все изменения данных происходят только на сервере; клиент лишь отправляет запросы.
 
 ---
 
-## Installation
+## Установка
 
-### Installation via Roblox Library Model
+### Установка через модель из библиотеки Roblox
 
-The easiest way to install DataVault Pro is to use the ready‑made model from the Roblox library.
+Самый простой способ установить DataVault Pro – использовать готовую модель из библиотеки Roblox.
 
-1. Go to the model link: **[INSERT MODEL LINK HERE]**
-2. On the model page, click the **Get** button.
-3. Open your project in Roblox Studio.
-4. Open the **Toolbox** (View → Toolbox).
-5. In the Toolbox, switch to the **Inventory** tab and select **My Models**.
-6. Find the **DataVault Pro** model and click it once – it will appear in Workspace.
-7. Move the module to the correct location:
-   - In Explorer, locate the model in Workspace.
-   - Expand it – inside you'll find a Folder named **DefaultVault Pro** containing a ModuleScript named **LibrarySettings**.
-   - Drag the **DefaultVault Pro** folder into **ReplicatedStorage**.
-8. Delete the empty model from Workspace.
+1. Перейдите по ссылке на модель: **[ВСТАВЬТЕ ССЫЛКУ НА МОДЕЛЬ]**
+2. На странице модели нажмите кнопку **Get** (Получить).
+3. Откройте ваш проект в Roblox Studio.
+4. Откройте панель **Toolbox** (Вид → Toolbox).
+5. В Toolbox переключитесь на вкладку **Inventory** и выберите раздел **My Models**.
+6. Найдите модель **DataVault Pro** и щёлкните по ней один раз – она появится в рабочем пространстве (Workspace).
+7. Переместите модуль в нужное место:
+   - В окне Explorer найдите модель в Workspace.
+   - Разверните её – внутри будет папка **DefaultVault Pro**, содержащая ModuleScript с именем **LibrarySettings**.
+   - Перетащите папку **DefaultVault Pro** в **ReplicatedStorage**.
+8. Удалите пустую модель из Workspace.
 
-The module is now installed at `ReplicatedStorage.DefaultVault Pro.LibrarySettings`.
+Модуль установлен по пути `ReplicatedStorage.DefaultVault Pro.LibrarySettings`.
 
-### Manual Installation (Code Copy)
+### Ручная установка (копирование кода)
 
-If you prefer to install manually:
+Если вы предпочитаете установить модуль вручную:
 
-1. Copy the full module code from the repository.
-2. In Roblox Studio, create a **Folder** inside **ReplicatedStorage** and name it **DefaultVault Pro**.
-3. Inside that folder, create a new **ModuleScript** and name it **LibrarySettings**.
-4. Paste the copied code into this ModuleScript.
+1. Скопируйте полный код модуля из репозитория.
+2. В Roblox Studio создайте **папку** внутри **ReplicatedStorage** и назовите её **DefaultVault Pro**.
+3. Внутри этой папки создайте новый **ModuleScript** и назовите его **LibrarySettings**.
+4. Вставьте скопированный код в этот ModuleScript.
 
-### Studio Configuration
+### Настройка студии
 
-To work with DataStore in Studio, you must enable access:
+Для корректной работы с DataStore в студии необходимо включить доступ:
 
-- Go to **Game Settings** (Home → Settings).
-- Navigate to the **Security** section.
-- Enable **Enable Studio Access to DataStore**.
+- Откройте меню **Game Settings** (Главная → Settings).
+- Перейдите в раздел **Security**.
+- Включите опцию **Enable Studio Access to DataStore**.
 
-Without this, data will not save during testing.
+Без этого данные не будут сохраняться при тестировании в студии.
 
-**Important!** On first run, the framework will automatically create three RemoteEvents in `ReplicatedStorage`:
+**Важно!** При первом запуске фреймворк автоматически создаст в `ReplicatedStorage` три RemoteEvent:
 - `DataVaultRequest`
 - `DataVaultUpdate`
 - `DataVaultError`
 
-⚠️ Do not delete or rename these events – they are required for client‑server communication.
+⚠️ Ни в коем случае не удаляйте и не переименовывайте эти события – они необходимы для взаимодействия клиента и сервера.
 
 ---
 
-## Core Concepts
+## Основные концепции
 
-### Player Profiles
+### Профили игроков
 
-A player profile is an object containing all data for a specific user. The DataStore key is `"Profile_" .. UserId`. The profile loads on first access via `getProfile` and automatically synchronizes with the client.
+Профиль игрока – это объект, содержащий все данные конкретного пользователя. Ключ в DataStore формируется как `"Profile_" .. UserId`. Профиль загружается при первом обращении к нему через `getProfile` и автоматически синхронизируется с клиентом.
 
-### Global Objects
+### Глобальные объекты
 
-Global objects are for server‑wide data (settings, admin lists, leaderboards). DataStore key: `"Global_" .. name`. Global objects **do not sync with clients** to prevent information leaks.
+Глобальные объекты предназначены для данных, общих для всего сервера (например, настройки, списки администраторов, лидерборды). Ключ в DataStore: `"Global_" .. имя`. Глобальные объекты **не синхронизируются с клиентами** для предотвращения утечек информации.
 
-### Path Notation
+### Пути (path)
 
-Dot notation is used to access nested fields. Examples:
-- `"stats.gold"` – access the `gold` field in the `stats` table.
-- `"inventory.items.2.name"` – access the `name` field of the third element (index 2) in the `items` array.
-- `"quests.daily.completed"` – access the `completed` field in the `daily` table within `quests`.
+Для доступа к вложенным полям используется точечная нотация. Примеры:
+- `"stats.gold"` – обращение к полю `gold` в таблице `stats`.
+- `"inventory.items.2.name"` – доступ к полю `name` третьего элемента (индекс 2) массива `items` в таблице `inventory`.
+- `"quests.daily.completed"` – доступ к полю `completed` в таблице `daily`, находящейся в `quests`.
 
-Numeric array indices are supported: `"actions.3"` – the fourth element of the `actions` array.
+Числовые индексы массивов также поддерживаются: `"actions.3"` – четвёртый элемент массива `actions`.
 
-### Auto‑Save
+### Автосохранение
 
-Each object has an `autoSave` flag:
-- `true` (default) – any change (via `set`, `increment`, `addToArray`, etc.) immediately queues the object for saving.
-- `false` – the object is marked as "dirty" and saves only on `:save()` call or game shutdown (for profiles – on player exit). Useful for batch operations.
+У каждого объекта есть флаг `autoSave`:
+- `true` (по умолчанию) – любое изменение (через `set`, `increment`, `addToArray` и т.д.) немедленно ставит объект в очередь на сохранение.
+- `false` – объект помечается как «грязный» (dirty) и сохраняется только при вызове метода `:save()` или при завершении игры (для профилей – при выходе игрока). Это полезно для пакетных операций.
 
-### Validators
+### Валидаторы
 
-Validators are server‑side functions that check new values before writing. They register for specific paths and trigger on every change attempt (both server‑side and via client requests).
+Валидаторы – это серверные функции, которые проверяют корректность новых значений перед их записью. Они регистрируются для конкретных путей и вызываются при каждой попытке изменения значения (как с сервера, так и через клиентские запросы).
 
-Validator signature:
+Сигнатура валидатора:
 
 ```lua
 function(player, oldValue, newValue) → (ok, newValueOrError)
 ```
 
-- `player` – player object (for profiles; for globals may be `nil`).
-- `oldValue` – current value.
-- `newValue` – proposed new value.
-- Returns:
-  - `true, newValue` – if validation passes (value may be modified).
-  - `false, errorMessage` – if value is invalid; client receives error message.
+- `player` – объект игрока (только для профилей; для глобалов может быть `nil`).
+- `oldValue` – текущее значение.
+- `newValue` – предлагаемое новое значение.
+- Возвращает:
+  - `true, newValue` – если значение прошло проверку (может быть изменено).
+  - `false, errorMessage` – если значение недопустимо; клиент получит сообщение об ошибке.
 
-Validators are essential for anti‑cheat protection (e.g., preventing negative gold, capping maximum level).
+Валидаторы незаменимы для защиты от читов (например, запрет на отрицательное количество золота, ограничение максимального уровня и т.п.).
 
 ### Rate Limit
 
-To prevent spam and abuse, a rate limit is enforced:
-- No more than 10 requests per second per **action type** (`set`, `increment`, `addToArray`, etc.) from a single client.
-- Tracked by key `UserId_action`.
-- Exceeding the limit rejects the request and sends an error to the client via `DataVaultError`.
+Для предотвращения спама и злоупотреблений со стороны клиента введён Rate Limit:
+- Не более 10 запросов в секунду на **каждый тип действия** (`set`, `increment`, `addToArray` и т.д.) с одного клиента.
+- Отсчёт ведётся по ключу `UserId_действие`.
+- Превышение лимита приводит к немедленному отклонению запроса и отправке клиенту сообщения об ошибке через `DataVaultError`.
 
-### Asynchronous Saving
+### Асинхронное сохранение
 
-All save operations (`:save()` or auto‑save) execute asynchronously:
-- Objects are placed in a `saveQueue`.
-- A background thread processes the queue sequentially, saving one object at a time with pauses.
-- This ensures the server never blocks during DataStore writes and reduces conflict probability.
+Все операции сохранения (вызов `:save()` или автосохранение) выполняются асинхронно:
+- Объекты помещаются в очередь `saveQueue`.
+- Фоновый поток последовательно обрабатывает эту очередь, сохраняя по одному объекту за раз с паузой между сохранениями.
+- Это гарантирует, что сервер не блокируется на время записи в DataStore, и уменьшает вероятность конфликтов.
 
 ---
 
-## Server API
+## Серверное API
 
-All server functions are available only in server‑side scripts (e.g., `ServerScriptService`).  
-To use the module, require it at the top of your script:
+Все серверные функции и методы доступны только в скриптах, выполняющихся на сервере (например, в `ServerScriptService`).  
+Для использования модуля подключите его в начале скрипта:
 
 ```lua
 local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
 ```
 
-### Global Functions
+### Глобальные функции
 
 #### `DataVault.getProfile(player, defaultData, autoSave)`
 
-Creates or returns a player profile. If the profile already exists, returns the existing object.
+Создаёт или возвращает профиль игрока. Если профиль уже был загружен, возвращает существующий объект.
 
-**Parameters:**
-- `player` (Player) – player object.
-- `defaultData` (table) – default data if the player has no save yet.
-- `autoSave` (boolean, optional) – enable auto‑save. Default `true`.
+**Параметры:**
+- `player` (Player) – объект игрока.
+- `defaultData` (table) – данные по умолчанию, которые будут использованы, если у игрока ещё нет сохранения.
+- `autoSave` (boolean, необязательный) – включить автосохранение. По умолчанию `true`.
 
-**Returns:** `Profile` object (see Object Methods).
+**Возвращает:** объект `Profile`.
 
-**Example:**
+**Пример:**
 
 ```lua
 local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
 
 game.Players.PlayerAdded:Connect(function(player)
     local profile = DataVault.getProfile(player, { gold = 0, level = 1 }, true)
-    print("Profile loaded for", player.Name)
+    print("Профиль загружен для", player.Name)
 end)
 ```
 
 #### `DataVault.getGlobal(name, defaultData, autoSave)`
 
-Creates or returns a global object. If an object with this name already exists, returns it.
+Создаёт или возвращает глобальный объект. Если объект с таким именем уже существует, возвращает его.
 
-**Parameters:**
-- `name` (string) – unique global object name.
-- `defaultData` (table) – default data if the object doesn't exist.
-- `autoSave` (boolean, optional) – enable auto‑save. Default `true`.
+**Параметры:**
+- `name` (string) – уникальное имя глобального объекта.
+- `defaultData` (table) – данные по умолчанию, если объект ещё не создан.
+- `autoSave` (boolean, необязательный) – включить автосохранение. По умолчанию `true`.
 
-**Returns:** `GlobalObject` (see Object Methods).
+**Возвращает:** объект `GlobalObject`.
 
-**Example:**
+**Пример:**
 
 ```lua
 local settings = DataVault.getGlobal("GameSettings", { volume = 50, difficulty = "normal" }, true)
@@ -220,21 +220,21 @@ local settings = DataVault.getGlobal("GameSettings", { volume = 50, difficulty =
 
 #### `DataVault.registerValidator(path, validator)`
 
-Registers a validator for the specified path. The validator triggers on any attempt to change the value at this path.
+Регистрирует валидатор для указанного пути. Валидатор будет вызываться при любой попытке изменить значение по этому пути.
 
-**Parameters:**
-- `path` (string) – field path, e.g., `"stats.gold"`.
-- `validator` (function) – validator function with the signature described above.
+**Параметры:**
+- `path` (string) – путь к полю, например `"stats.gold"`.
+- `validator` (function) – функция-валидатор с сигнатурой, описанной выше.
 
-**Example:**
+**Пример:**
 
 ```lua
 DataVault.registerValidator("stats.gold", function(player, old, new)
     if new < 0 then
-        return false, "Gold cannot be negative"
+        return false, "Золото не может быть отрицательным"
     end
     if new > 10000 then
-        return false, "Maximum gold is 10000"
+        return false, "Максимальное золото – 10000"
     end
     return true, new
 end)
@@ -242,29 +242,29 @@ end)
 
 #### `DataVault.requestSave()`
 
-Forces saving of all "dirty" objects (those with `autoSave = false` that have been modified). Automatically called on server shutdown.
+Принудительно сохраняет все «грязные» объекты (те, у которых `autoSave = false` и были изменены). Автоматически вызывается при завершении сервера.
 
-**Example:**
+**Пример:**
 
 ```lua
--- After batch updates
+-- После пакетного обновления
 DataVault.requestSave()
 ```
 
-### Object Methods (Profile and GlobalObject)
+### Методы объектов (Profile и GlobalObject)
 
-All methods below are available for both `Profile` and `GlobalObject` objects.
+Все методы, описанные ниже, доступны как для объектов `Profile`, так и для `GlobalObject`.
 
 #### `:get(path)`
 
-Returns the value at the specified path.
+Возвращает значение по указанному пути.
 
-**Parameters:**
-- `path` (string) – field path.
+**Параметры:**
+- `path` (string) – путь к полю.
 
-**Returns:** value at path or `nil` if path doesn't exist.
+**Возвращает:** значение по пути или `nil`, если путь не существует.
 
-**Example:**
+**Пример:**
 
 ```lua
 local gold = profile:get("stats.gold")
@@ -273,99 +273,99 @@ local itemName = profile:get("inventory.items.2.name")
 
 #### `:set(path, value)`
 
-Sets the value at the specified path. Intermediate tables are created automatically if missing.
+Устанавливает значение по указанному пути. Если промежуточные таблицы не существуют, они будут созданы автоматически.
 
-**Parameters:**
-- `path` (string) – field path.
-- `value` (any) – new value.
+**Параметры:**
+- `path` (string) – путь к полю.
+- `value` (any) – новое значение.
 
-If a validator is registered for this path, it's called before writing. If validation fails, the value won't change.
+Если для данного пути зарегистрирован валидатор, он будет вызван перед записью. Если валидатор возвращает ошибку, значение не изменится.
 
-**Example:**
+**Пример:**
 
 ```lua
 profile:set("stats.gold", 500)
-profile:set("inventory.items.3", { id = 5, name = "Sword" })
+profile:set("inventory.items.3", { id = 5, name = "Меч" })
 ```
 
 #### `:update(changes)`
 
-Applies multiple changes at once. Useful for atomic updates.
+Применяет несколько изменений одновременно. Позволяет обновить несколько полей за один вызов.
 
-**Parameters:**
-- `changes` (table) – table of the form `{ [path] = value, ... }`.
+**Параметры:**
+- `changes` (table) – таблица вида `{ [path] = value, ... }`.
 
-**Example:**
+**Пример:**
 
 ```lua
 profile:update({
     ["stats.gold"] = 1000,
     ["stats.level"] = 5,
-    ["inventory.items.1.name"] = "New Sword"
+    ["inventory.items.1.name"] = "Новый меч"
 })
 ```
 
 #### `:increment(path, amount)`
 
-Increments a numeric value at the specified path by the given amount. If the value doesn't exist or isn't a number, it initializes to 0 and then increments.
+Увеличивает числовое значение по указанному пути на заданную величину. Если значение не существовало или не является числом, оно будет инициализировано как 0 и затем увеличено.
 
-**Parameters:**
-- `path` (string) – field path.
-- `amount` (number) – increment amount (can be negative for decrement).
+**Параметры:**
+- `path` (string) – путь к полю.
+- `amount` (number) – величина приращения (может быть отрицательной для уменьшения).
 
-**Example:**
+**Пример:**
 
 ```lua
-profile:increment("stats.gold", 50)   -- add 50 gold
-profile:increment("stats.gold", -10)  -- remove 10 gold
+profile:increment("stats.gold", 50)   -- добавить 50 золота
+profile:increment("stats.gold", -10)  -- снять 10 золота
 ```
 
 #### `:addToArray(path, value)`
 
-Adds an element to an array at the specified path. If no array exists, it's created. Duplicates are allowed.
+Добавляет элемент в массив по указанному пути. Если по пути не существует массива, он будет создан. Дубликаты разрешены.
 
-**Parameters:**
-- `path` (string) – path to array.
-- `value` (any) – value to add.
+**Параметры:**
+- `path` (string) – путь к массиву.
+- `value` (any) – значение для добавления.
 
-**Example:**
+**Пример:**
 
 ```lua
-profile:addToArray("inventory.items", { id = 3, name = "Potion" })
+profile:addToArray("inventory.items", { id = 3, name = "Зелье" })
 ```
 
 #### `:addToSet(path, value)`
 
-Adds an element to an array only if it doesn't already exist (strict equality `==` check). Works correctly for simple types (numbers, strings, booleans). For tables, comparison is by reference, so table duplicates may still be added; use this method only for simple values or ensure table uniqueness.
+Добавляет элемент в массив, но только если такого элемента ещё нет (проверка по строгому равенству `==`). Работает корректно для простых типов (числа, строки, булевы значения). Для таблиц сравнение идёт по ссылкам, поэтому дубликаты таблиц всё равно могут добавиться; используйте этот метод только для простых значений или убедитесь, что таблицы уникальны.
 
-**Parameters:**
-- `path` (string) – path to array.
-- `value` (any) – value to add.
+**Параметры:**
+- `path` (string) – путь к массиву.
+- `value` (any) – значение для добавления.
 
-**Example:**
+**Пример:**
 
 ```lua
-profile:addToSet("achievements", "win_1")  -- adds
-profile:addToSet("achievements", "win_1")  -- ignored
+profile:addToSet("achievements", "win_1")  -- добавится
+profile:addToSet("achievements", "win_1")  -- проигнорируется
 ```
 
 #### `:removeFromArray(path, predicate)`
 
-Removes from the array all elements for which the `predicate` function returns `true`.
+Удаляет из массива все элементы, для которых переданная функция `predicate` возвращает `true`.
 
-**Parameters:**
-- `path` (string) – path to array.
-- `predicate` (function) – function of form `function(item) → boolean`, returning `true` for items to remove.
+**Параметры:**
+- `path` (string) – путь к массиву.
+- `predicate` (function) – функция вида `function(item) → boolean`, возвращающая `true` для удаляемых элементов.
 
-**Examples:**
+**Примеры:**
 
 ```lua
--- Remove item with id = 1
+-- Удалить предмет с id = 1
 profile:removeFromArray("inventory.items", function(item)
     return item.id == 1
 end)
 
--- Remove all potions
+-- Удалить все зелья
 profile:removeFromArray("inventory.items", function(item)
     return item.type == "potion"
 end)
@@ -373,9 +373,9 @@ end)
 
 #### `:save()`
 
-Forces saving the object to DataStore, even if auto‑save is disabled. The object is queued and saved asynchronously.
+Принудительно сохраняет объект в DataStore, даже если автосохранение отключено. Объект помещается в очередь и будет сохранён асинхронно.
 
-**Example:**
+**Пример:**
 
 ```lua
 if profile.dirty then
@@ -385,95 +385,95 @@ end
 
 #### `:setAutoSave(enabled)`
 
-Enables or disables auto‑save for this object.
+Включает или отключает автосохранение для данного объекта.
 
-**Parameters:**
-- `enabled` (boolean) – `true` to enable, `false` to disable.
+**Параметры:**
+- `enabled` (boolean) – `true` для включения, `false` для отключения.
 
-**Example:**
+**Пример:**
 
 ```lua
-profile:setAutoSave(false)   -- disable for batch operations
--- perform many changes
-profile:save()               -- save manually
-profile:setAutoSave(true)    -- re-enable
+profile:setAutoSave(false)   -- отключаем автосохранение для пакетных операций
+-- выполняем много изменений
+profile:save()               -- сохраняем вручную
+profile:setAutoSave(true)    -- возвращаем автосохранение
 ```
 
 ---
 
-## Client API
+## Клиентское API
 
-Client functions are available in any `LocalScript` (e.g., `StarterPlayerScripts`, `StarterGui`). They allow data retrieval, subscription to changes, and sending requests to the server.
+Клиентские функции доступны в любом `LocalScript` (например, в `StarterPlayerScripts`, `StarterGui` и т.д.). Они позволяют получать данные, подписываться на изменения и отправлять запросы на сервер.
 
-Require the module on the client as well:
+Подключите модуль и на клиенте:
 
 ```lua
 local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
 ```
 
-### Data Access Functions
+### Функции для работы с данными
 
 #### `DataVault.getData()`
 
-Returns a complete copy of the current profile data cached on the client. Useful for debugging or when all data is needed at once.
+Возвращает полную копию текущих данных профиля, закэшированных на клиенте. Используется для отладки или когда нужно получить сразу все данные.
 
-**Returns:** table – full profile data.
+**Возвращает:** table – полные данные профиля.
 
-**Example:**
+**Пример:**
 
 ```lua
 local allData = DataVault.getData()
-print("Gold:", allData.stats.gold)
+print("Золото:", allData.stats.gold)
 ```
 
 #### `DataVault.getValue(path)`
 
-Returns the value at the specified path from the local cache. Faster than `getData()` when only one field is needed.
+Возвращает значение по указанному пути из локального кэша. Работает быстрее, чем `getData()`, если нужно только одно поле.
 
-**Parameters:**
-- `path` (string) – field path.
+**Параметры:**
+- `path` (string) – путь к полю.
 
-**Returns:** value at path or `nil` if path doesn't exist.
+**Возвращает:** значение по пути или `nil`, если путь не существует.
 
-**Example:**
+**Пример:**
 
 ```lua
 local gold = DataVault.getValue("stats.gold")
-print("Current gold:", gold)
+print("Текущее золото:", gold)
 ```
 
-### Subscribing to Changes
+### Подписка на изменения
 
 #### `DataVault.subscribe(path, callback)`
 
-Subscribes to changes at the specified path. On every data update from the server, `callback(newValue, oldValue)` is called. If data is already loaded, the callback triggers immediately with `newValue` and `oldValue = nil`.
+Подписывается на изменения значения по указанному пути. При каждом обновлении данных с сервера будет вызываться `callback(newValue, oldValue)`. Если данные уже загружены, колбэк вызывается немедленно с `newValue` и `oldValue = nil`.
 
-**Parameters:**
-- `path` (string) – path to watch.
-- `callback` (function) – function of form `function(newValue, oldValue)`.
+**Параметры:**
+- `path` (string) – путь для отслеживания.
+- `callback` (function) – функция вида `function(newValue, oldValue)`.
 
-**Example:**
+**Пример:**
 
 ```lua
 DataVault.subscribe("stats.gold", function(newGold, oldGold)
-    print("Gold changed:", oldGold, "→", newGold)
-    -- Update UI
+    print("Золото изменилось:", oldGold, "→", newGold)
+    -- Обновить UI
 end)
 ```
 
-### Sending Requests
+### Отправка запросов
 
-All functions send requests to the server via the `DataVaultRequest` RemoteEvent. The server processes the request, applies changes (respecting validators and rate limit), and sends updates via `DataVaultUpdate`.
+Все функции отправляют запросы на сервер через RemoteEvent `DataVaultRequest`. Сервер обработает запрос, применит изменения (с учётом валидаторов и rate limit) и пришлёт обновление через `DataVaultUpdate`.
 
 #### `DataVault.requestSet(path, value)`
 
-Request to set a value at the specified path.
+Запросить установку значения по пути.
 
-**Parameters:**
-- `path` (string) – path.
-- `value` (any) – new value.
+**Параметры:**
+- `path` (string) – путь.
+- `value` (any) – новое значение.
 
-**Example:**
+**Пример:**
 
 ```lua
 DataVault.requestSet("stats.gold", 500)
@@ -481,13 +481,13 @@ DataVault.requestSet("stats.gold", 500)
 
 #### `DataVault.requestIncrement(path, amount)`
 
-Request to increment a numeric value.
+Запросить увеличение числового значения.
 
-**Parameters:**
-- `path` (string) – path.
-- `amount` (number) – increment amount.
+**Параметры:**
+- `path` (string) – путь.
+- `amount` (number) – величина приращения.
 
-**Example:**
+**Пример:**
 
 ```lua
 DataVault.requestIncrement("stats.gold", 10)
@@ -495,27 +495,27 @@ DataVault.requestIncrement("stats.gold", 10)
 
 #### `DataVault.requestAddToArray(path, value)`
 
-Request to add an element to an array.
+Запросить добавление элемента в массив.
 
-**Parameters:**
-- `path` (string) – path to array.
-- `value` (any) – value to add.
+**Параметры:**
+- `path` (string) – путь к массиву.
+- `value` (any) – значение для добавления.
 
-**Example:**
+**Пример:**
 
 ```lua
-DataVault.requestAddToArray("inventory.items", { id = 3, name = "Potion" })
+DataVault.requestAddToArray("inventory.items", { id = 3, name = "Зелье" })
 ```
 
 #### `DataVault.requestAddToSet(path, value)`
 
-Request to add an element to a set (no duplicates). On the server, this uses `addToSet`.
+Запросить добавление элемента в множество (без дубликатов). На сервере используется `addToSet`.
 
-**Parameters:**
-- `path` (string) – path to array.
-- `value` (any) – value to add.
+**Параметры:**
+- `path` (string) – путь к массиву.
+- `value` (any) – значение для добавления.
 
-**Example:**
+**Пример:**
 
 ```lua
 DataVault.requestAddToSet("achievements", "win_1")
@@ -523,55 +523,55 @@ DataVault.requestAddToSet("achievements", "win_1")
 
 #### `DataVault.requestRemoveFromArray(path, value)`
 
-Request to remove an element from an array. On the server, comparison is by value `==` (for simple types). For conditional removal, use the server-side `:removeFromArray` method.
+Запросить удаление элемента из массива. На сервере используется сравнение по значению `==` (для простых типов). Для удаления по условию используйте серверный метод `:removeFromArray`.
 
-**Parameters:**
-- `path` (string) – path to array.
-- `value` (any) – value to remove.
+**Параметры:**
+- `path` (string) – путь к массиву.
+- `value` (any) – значение, которое нужно удалить.
 
-**Example:**
+**Пример:**
 
 ```lua
-DataVault.requestRemoveFromArray("inventory.items", { name = "Potion" })
+DataVault.requestRemoveFromArray("inventory.items", { name = "Зелье" })
 ```
 
-### Error Handling
+### Обработка ошибок
 
-Clients receive errors from the server via the `DataVaultError` RemoteEvent.
+Клиент может получать ошибки от сервера через RemoteEvent `DataVaultError`.
 
 ```lua
 game.ReplicatedStorage.DataVaultError.OnClientEvent:Connect(function(message)
-    warn("DataVault error:", message)
+    warn("Ошибка DataVault:", message)
 end)
 ```
 
 ---
 
-## Usage Examples
+## Примеры использования
 
-### Basic Player Profile
+### Базовый профиль игрока
 
-**Server** (`ServerScriptService`):
+**Сервер** (`ServerScriptService`):
 
 ```lua
 local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
 
 game.Players.PlayerAdded:Connect(function(player)
     local profile = DataVault.getProfile(player, { gold = 100, level = 1 }, true)
-    print(player.Name, "gold:", profile:get("gold"))
+    print(player.Name, "золото:", profile:get("gold"))
 end)
 ```
 
-**Client** (`StarterPlayerScripts`):
+**Клиент** (`StarterPlayerScripts`):
 
 ```lua
 local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
 
 DataVault.subscribe("gold", function(newGold)
-    print("Your gold:", newGold)
+    print("Ваше золото:", newGold)
 end)
 
--- Pressing E adds 5 gold
+-- Нажатие клавиши E добавляет 5 золота
 game:GetService("UserInputService").InputBegan:Connect(function(input)
     if input.KeyCode == Enum.KeyCode.E then
         DataVault.requestIncrement("gold", 5)
@@ -579,9 +579,9 @@ game:GetService("UserInputService").InputBegan:Connect(function(input)
 end)
 ```
 
-### Inventory and Quests
+### Инвентарь и квесты
 
-**Server:**
+**Сервер:**
 
 ```lua
 game.Players.PlayerAdded:Connect(function(player)
@@ -591,88 +591,88 @@ game.Players.PlayerAdded:Connect(function(player)
     }
     local profile = DataVault.getProfile(player, default, true)
 
-    -- Give starter sword if inventory empty
+    -- Если инвентарь пуст, выдаём стартовый меч
     if #profile:get("inventory.items") == 0 then
-        profile:addToArray("inventory.items", { name = "Sword", id = 1, type = "weapon" })
+        profile:addToArray("inventory.items", { name = "Меч", id = 1, type = "weapon" })
     end
 
-    -- Create first quest if missing
+    -- Если нет первого квеста, создаём его
     if not profile:get("quests.first") then
-        profile:set("quests.first", { name = "Kill 10 monsters", progress = 0 })
+        profile:set("quests.first", { name = "Убить 10 монстров", progress = 0 })
     end
 end)
 ```
 
-**Client:**
+**Клиент:**
 
 ```lua
 DataVault.subscribe("inventory.items", function(items)
-    print("Items in inventory:", #items)
+    print("Предметов в инвентаре:", #items)
 end)
 
--- Use potion (remove by name)
-DataVault.requestRemoveFromArray("inventory.items", { name = "Potion" })
+-- Использовать зелье (удалить по имени)
+DataVault.requestRemoveFromArray("inventory.items", { name = "Зелье" })
 ```
 
-### Global Admin List
+### Глобальный список администраторов
 
-**Server** (e.g., initialization script):
+**Сервер** (например, в скрипте инициализации):
 
 ```lua
 local admins = DataVault.getGlobal("Admins", { list = {} }, true)
 
--- Add admin (e.g., from config)
+-- Добавить администратора (например, из конфигурации)
 admins:addToSet("list", "KrasilLito")
 
 game.Players.PlayerAdded:Connect(function(player)
     if table.find(admins:get("list") or {}, player.Name) then
-        print(player.Name, "is an admin")
-        -- Grant admin privileges
+        print(player.Name, "является администратором")
+        -- Выдать админские привилегии
     end
 end)
 ```
 
-### Validation and Protection
+### Валидация и защита
 
-**Server:**
+**Сервер:**
 
 ```lua
 DataVault.registerValidator("stats.gold", function(player, old, new)
     if type(new) ~= "number" then
-        return false, "Value must be a number"
+        return false, "Значение должно быть числом"
     end
     if new < 0 then
-        return false, "Gold cannot be negative"
+        return false, "Золото не может быть отрицательным"
     end
     if new > 10000 then
-        return false, "Maximum gold is 10000"
+        return false, "Максимальное золото – 10000"
     end
     return true, new
 end)
 
 DataVault.registerValidator("stats.level", function(player, old, new)
     if new > 100 then
-        return false, "Maximum level is 100"
+        return false, "Максимальный уровень – 100"
     end
     return true, new
 end)
 ```
 
-### Working with Arrays and Sets
+### Работа с массивами и множествами
 
-**Server:**
+**Сервер:**
 
 ```lua
--- Unique achievements (Set)
-profile:addToSet("achievements", "win_1")  -- adds
-profile:addToSet("achievements", "win_1")  -- ignored
+-- Уникальные достижения (Set)
+profile:addToSet("achievements", "win_1")  -- добавится
+profile:addToSet("achievements", "win_1")  -- проигнорируется
 
--- Remove all potions from inventory
+-- Удалить все зелья из инвентаря
 profile:removeFromArray("inventory.items", function(item)
     return item.type == "potion"
 end)
 
--- Remove item with specific id
+-- Удалить предмет с конкретным id
 profile:removeFromArray("inventory.items", function(item)
     return item.id == 3
 end)
@@ -680,84 +680,84 @@ end)
 
 ---
 
-## Security and Performance
+## Безопасность и производительность
 
-- **All changes happen on the server** – the client only sends requests, preventing direct data manipulation.
-- **Rate limit** restricts request frequency from a single client, preventing DoS attacks and spam.
-- **Validators** give full control over what values can be written, critical for anti‑cheat and error prevention.
-- **Asynchronous saving** doesn't block the main thread, improving server responsiveness.
-- **Weak references** (`__mode = "k"` for the profile table) allow the garbage collector to automatically remove profiles of disconnected players, saving memory.
-- **Minimal overhead** – all operations are optimized, using simple algorithms and data structures.
-
----
-
-## Frequently Asked Questions (FAQ)
-
-**Q: Why isn't data saving when restarting the server in Studio?**  
-**A:** Check that DataStore access is enabled: **Game Settings → Security → Enable Studio Access to DataStore**. Also ensure you have an active internet connection.
-
-**Q: How do I add uniqueness for tables in an array?**  
-**A:** The `addToSet` method compares by reference, so it doesn't work for tables. Use a dictionary (where the key is a unique ID) or manually check before adding via `:get()` and `:set()`.
-
-**Q: Can I disable auto‑save for a specific object?**  
-**A:** Yes. Pass `false` as the third argument to `getProfile`/`getGlobal`, or call the `:setAutoSave(false)` method on an existing object.
-
-**Q: How do I protect data from client‑side cheating?**  
-**A:** Always use validators for critical fields, configure rate limits, and never perform data changes directly on the client. DataVault Pro is designed so all changes go through the server.
-
-**Q: What happens if a client exceeds the rate limit?**  
-**A:** The client receives an error message via `DataVaultError`, and the request is ignored. This protects the server from excessive load.
-
-**Q: How do I get notified of successful saving?**  
-**A:** The framework doesn't send success notifications as saving is asynchronous. You can rely on data being saved (on player exit or `requestSave`). For critical cases, implement your own confirmation system using separate RemoteEvents.
-
-**Q: Does the framework support automatic data migration?**  
-**A:** No, automatic migration isn't built‑in. You can implement it manually by checking data structure after loading and updating as needed.
+- **Все изменения происходят на сервере** – клиент отправляет только запросы, что исключает прямое вмешательство в данные.
+- **Rate limit** ограничивает частоту запросов от одного клиента, предотвращая DoS-атаки и спам.
+- **Валидаторы** дают полный контроль над тем, какие значения могут быть записаны, что критически важно для защиты от читов и ошибок.
+- **Асинхронное сохранение** не блокирует основной поток, повышая отзывчивость сервера.
+- **Слабые ссылки** (`__mode = "k"` для таблицы профилей) позволяют сборщику мусора автоматически удалять профили вышедших игроков, экономя память.
+- **Минимальная нагрузка** – все операции оптимизированы, используются простые алгоритмы и структуры данных.
 
 ---
 
-## Contributing
+## Часто задаваемые вопросы (FAQ)
 
-We welcome community contributions! To report bugs, suggest improvements, or add new features, follow these steps:
+**Q: Почему данные не сохраняются при перезапуске сервера в студии?**  
+**A:** Проверьте, включён ли доступ к DataStore: **Game Settings → Security → Enable Studio Access to DataStore**. Также убедитесь, что у вас есть действующее подключение к интернету.
 
-1. **Fork** the repository on GitHub.
-2. **Clone** your fork locally:
+**Q: Как добавить уникальность для таблиц в массиве?**  
+**A:** Метод `addToSet` сравнивает по ссылкам, поэтому для таблиц он не подходит. Используйте словарь (где ключ – уникальный идентификатор) или перед добавлением проверяйте вручную через `:get()` и `:set()`.
+
+**Q: Можно ли отключить автосохранение для конкретного объекта?**  
+**A:** Да. Передайте `false` третьим аргументом в `getProfile`/`getGlobal` или вызовите метод `:setAutoSave(false)` у созданного объекта.
+
+**Q: Как защитить данные от взлома через клиент?**  
+**A:** Всегда используйте валидаторы для критических полей, настройте rate limit и никогда не выполняйте изменения данных непосредственно на клиенте. DataVault Pro спроектирован так, что любые изменения проходят через сервер.
+
+**Q: Что произойдёт, если клиент превысит rate limit?**  
+**A:** Клиент получит сообщение об ошибке через `DataVaultError`, а запрос будет проигнорирован. Это защищает сервер от чрезмерной нагрузки.
+
+**Q: Как получить уведомление об успешном сохранении?**  
+**A:** Фреймворк не отправляет уведомлений об успешном сохранении, так как оно происходит асинхронно. Вы можете полагаться на то, что данные будут сохранены (при выходе игрока или при вызове `requestSave`). Для критических случаев можно реализовать собственную систему подтверждений, используя отдельные RemoteEvents.
+
+**Q: Поддерживает ли фреймворк автоматическую миграцию данных?**  
+**A:** Нет, автоматическая миграция не встроена. Вы можете реализовать её вручную, проверяя структуру данных после загрузки и при необходимости обновляя её.
+
+---
+
+## Участие в разработке
+
+Мы открыты для вклада сообщества! Если вы хотите сообщить об ошибке, предложить улучшение или добавить новую функциональность, следуйте этим шагам:
+
+1. **Форкните** репозиторий на GitHub.
+2. **Клонируйте** свой форк локально:
 
    ```bash
-   git clone https://github.com/YOUR_USERNAME/DataVaultPro.git
+   git clone https://github.com/ВАШ_АККАУНТ/DataVaultPro.git
    cd DataVaultPro
    ```
 
-3. **Create a new branch** for your changes:
+3. **Создайте новую ветку** для ваших изменений:
 
    ```bash
-   git checkout -b feature/feature-name
+   git checkout -b feature/название-фичи
    ```
 
-4. Make changes to the code and add comments where necessary.
-5. **Commit** changes with a clear message:
+4. Внесите изменения в код и обязательно добавьте комментарии, где это необходимо.
+5. **Закоммитьте** изменения с понятным сообщением:
 
    ```bash
    git add .
-   git commit -m "Added feature: ..."
+   git commit -m "Добавлена возможность ..."
    ```
 
-6. **Push** the branch to your fork:
+6. **Запушьте** ветку в свой форк:
 
    ```bash
-   git push origin feature/feature-name
-   ```
+   git push origin feature/название-фичи
+   ```https://github.com/KrasilLito/DataFramework/wiki/_new
 
-7. Open a **Pull Request** on GitHub from your branch to the main repository, explaining your changes in detail.
+7. Откройте **Pull Request** на GitHub из вашей ветки в основной репозиторий. В описании подробно объясните, что вы изменили и зачем.
 
-Please follow the project's coding style and add tests if possible.
+Пожалуйста, придерживайтесь стиля кодирования, принятого в проекте, и добавляйте тесты, если это возможно.
 
 ---
 
-## Conclusion
+## Заключение
 
-**DataVault Pro** provides Roblox developers with a powerful, secure, and convenient tool for data management. With its thoughtful architecture, flexible configuration, and comprehensive protection, it's suitable for projects of any scale – from small games to large multiplayer worlds.
+**DataVault Pro** предоставляет разработчикам Roblox мощный, безопасный и удобный инструмент для управления данными. Благодаря продуманной архитектуре, гибким настройкам и всесторонней защите, он подходит для проектов любого масштаба – от небольших игр до крупных многопользовательских миров.
 
-If you have questions, found a bug, or want to suggest an improvement, create an **issue** in the [project repository](https://github.com/KrasilLito/DataVaultPro/issues). We appreciate your feedback!
+Если у вас возникли вопросы, нашли ошибку или хотите предложить улучшение, создавайте **issue** в [репозитории проекта](https://github.com/KrasilLito/DataVaultPro/issues). Мы будем рады обратной связи!
 
-Happy developing!
+Приятной разработки!
