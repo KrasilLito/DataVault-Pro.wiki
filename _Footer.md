@@ -1,1 +1,0 @@
-![alt](https://yt3.googleusercontent.com/mjE0viDPeoUJ0scR2PztFD8SHBPZgYzkzhKo2JZmC0pEFPzLnnTKgYXLTKB4acdaKvVZSLlYCro=w1707-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj)
