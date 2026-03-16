@@ -29,14 +29,14 @@
 
 ## 🚀 Quick Start
 
-1. **Install** – Get the model from [Roblox Library](LINK) or copy code into `ReplicatedStorage.DefaultVault Pro.LibrarySettings`.  
-2. **Enable DataStore** – `Game Settings → Security → Enable Studio Access to DataStore`.  
-3. **Require module** –  
-   `local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)`  
-4. **Create profile** –  
-   `local profile = DataVault.getProfile(player, { gold = 0 }, true)`  
-5. **Subscribe on client** –  
-   `DataVault.subscribe("gold", function(new) print("Gold:", new) end)`
+1.  **Install** – Get the model from [Roblox Library](LINK) or copy code into `ReplicatedStorage.DefaultVault Pro.LibrarySettings`.
+2.  **Enable DataStore** – `Game Settings → Security → Enable Studio Access to DataStore`.
+3.  **Require module** –
+    `local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)`
+4.  **Create profile** –
+    `local profile = DataVault.getProfile(player, { gold = 0 }, true)`
+5.  **Subscribe on client** –
+    `DataVault.subscribe("gold", function(new) print("Gold:", new) end)`
 
 [Full installation guide →](Installation)
 
@@ -44,9 +44,9 @@
 
 ## 📌 Important Links
 
-- [GitHub Repository](https://github.com/KrasilLito/DataVaultPro)
+- [GitHub Repository](https://github.com/KrasilLito/DataFramework)
 - [MIT License](License)
-- [Report an Issue](https://github.com/KrasilLito/DataVaultPro/issues)
+- [Report an Issue](https://github.com/KrasilLito/DataFramework/issues)
 - [Changelog](Changelog)
 
 ---
