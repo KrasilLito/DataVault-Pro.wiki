@@ -15,12 +15,6 @@
 
 ---
 
-## 📚 Quick Navigation
-
-| ⚡ Getting Started | 🔧 Core Concepts | 📖 API Reference |
-|--------------------|-------------------|-------------------|
-| [Installation](Installation) • [First Steps](First-Steps) • [Basic Example](Basic-Example) | [Player Profiles](Player-Profiles) • [Global Objects](Global-Objects) • [Path Notation](Path-Notation) • [Validators](Validators) | [Server API](Server-API) • [Client API](Client-API) • [Object Methods](Object-Methods) |
-
 | 💡 Examples | 🛡️ Security | ❓ Help |
 |--------------|--------------|---------|
 | [Inventory System](Inventory-Example) • [Admin List](Admin-Example) • [Data Validation](Validation-Example) | [Rate Limiting](Rate-Limit) • [Anti-Cheat](Anti-Cheat) • [Best Practices](Best-Practices) | [FAQ](FAQ) • [Troubleshooting](Troubleshooting) • [Support](Support) |
