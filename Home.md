@@ -15,12 +15,6 @@
 
 ---
 
-| 💡 Examples | 🛡️ Security | ❓ Help |
-|--------------|--------------|---------|
-| [Inventory System](Inventory-Example) • [Admin List](Admin-Example) • [Data Validation](Validation-Example) | [Rate Limiting](Rate-Limit) • [Anti-Cheat](Anti-Cheat) • [Best Practices](Best-Practices) | [FAQ](FAQ) • [Troubleshooting](Troubleshooting) • [Support](Support) |
-
----
-
 ## 🚀 Quick Start
 
 1.  **Install** – Get the model from [Roblox Library](LINK) or copy code into `ReplicatedStorage.DefaultVault Pro.LibrarySettings`.
