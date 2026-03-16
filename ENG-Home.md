@@ -5,9 +5,7 @@
 > **Module location:** `ReplicatedStorage → DefaultVault Pro → LibrarySettings`  
 > After installation, access the module via:
 > 
-> ```lua
-> local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
-> ```
+>     local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
 
 ---
 
@@ -28,7 +26,16 @@
    3.7. [Asynchronous Saving](#asynchronous-saving)
 4. [Server API](#server-api)  
    4.1. [Global Functions](#global-functions)  
-   4.2. [Object Methods](#object-methods)
+   4.2. [Object Methods](#object-methods)  
+       - [`:get(path)`](#getpath)  
+       - [`:set(path, value)`](#setpath-value)  
+       - [`:update(changes)`](#updatechanges)  
+       - [`:increment(path, amount)`](#incrementpath-amount)  
+       - [`:addToArray(path, value)`](#addtoarraypath-value)  
+       - [`:addToSet(path, value)`](#addtosetpath-value)  
+       - [`:removeFromArray(path, predicate)`](#removefromarraypath-predicate)  
+       - [`:save()`](#save)  
+       - [`:setAutoSave(enabled)`](#setautosaveenabled)
 5. [Client API](#client-api)  
    5.1. [Data Access Functions](#data-access-functions)  
    5.2. [Subscribing to Changes](#subscribing-to-changes)  
@@ -97,14 +104,14 @@ To work with DataStore in Studio, you must enable access:
 - Navigate to the **Security** section.
 - Enable **Enable Studio Access to DataStore**.
 
-Without this, data will not save during testing.
+> ⚠️ **Important!** Without this, data will not save during testing.
 
-**Important!** On first run, the framework will automatically create three RemoteEvents in `ReplicatedStorage`:
+On first run, the framework will automatically create three RemoteEvents in `ReplicatedStorage`:
 - `DataVaultRequest`
 - `DataVaultUpdate`
 - `DataVaultError`
 
-⚠️ Do not delete or rename these events – they are required for client‑server communication.
+⚠️ **Do not delete or rename these events** – they are required for client‑server communication.
 
 ---
 
@@ -139,9 +146,7 @@ Validators are server‑side functions that check new values before writing. The
 
 Validator signature:
 
-```lua
-function(player, oldValue, newValue) → (ok, newValueOrError)
-```
+    function(player, oldValue, newValue) → (ok, newValueOrError)
 
 - `player` – player object (for profiles; for globals may be `nil`).
 - `oldValue` – current value.
@@ -150,7 +155,7 @@ function(player, oldValue, newValue) → (ok, newValueOrError)
   - `true, newValue` – if validation passes (value may be modified).
   - `false, errorMessage` – if value is invalid; client receives error message.
 
-Validators are essential for anti‑cheat protection (e.g., preventing negative gold, capping maximum level).
+> **Validators are essential for anti‑cheat protection** (e.g., preventing negative gold, capping maximum level).
 
 ### Rate Limit
 
@@ -173,9 +178,7 @@ All save operations (`:save()` or auto‑save) execute asynchronously:
 All server functions are available only in server‑side scripts (e.g., `ServerScriptService`).  
 To use the module, require it at the top of your script:
 
-```lua
-local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
-```
+    local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
 
 ### Global Functions
 
@@ -188,18 +191,16 @@ Creates or returns a player profile. If the profile already exists, returns the 
 - `defaultData` (table) – default data if the player has no save yet.
 - `autoSave` (boolean, optional) – enable auto‑save. Default `true`.
 
-**Returns:** `Profile` object (see Object Methods).
+**Returns:** `Profile` object.
 
 **Example:**
 
-```lua
-local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
+    local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
 
-game.Players.PlayerAdded:Connect(function(player)
-    local profile = DataVault.getProfile(player, { gold = 0, level = 1 }, true)
-    print("Profile loaded for", player.Name)
-end)
-```
+    game.Players.PlayerAdded:Connect(function(player)
+        local profile = DataVault.getProfile(player, { gold = 0, level = 1 }, true)
+        print("Profile loaded for", player.Name)
+    end)
 
 #### `DataVault.getGlobal(name, defaultData, autoSave)`
 
@@ -210,13 +211,11 @@ Creates or returns a global object. If an object with this name already exists, 
 - `defaultData` (table) – default data if the object doesn't exist.
 - `autoSave` (boolean, optional) – enable auto‑save. Default `true`.
 
-**Returns:** `GlobalObject` (see Object Methods).
+**Returns:** `GlobalObject`.
 
 **Example:**
 
-```lua
-local settings = DataVault.getGlobal("GameSettings", { volume = 50, difficulty = "normal" }, true)
-```
+    local settings = DataVault.getGlobal("GameSettings", { volume = 50, difficulty = "normal" }, true)
 
 #### `DataVault.registerValidator(path, validator)`
 
@@ -228,17 +227,15 @@ Registers a validator for the specified path. The validator triggers on any atte
 
 **Example:**
 
-```lua
-DataVault.registerValidator("stats.gold", function(player, old, new)
-    if new < 0 then
-        return false, "Gold cannot be negative"
-    end
-    if new > 10000 then
-        return false, "Maximum gold is 10000"
-    end
-    return true, new
-end)
-```
+    DataVault.registerValidator("stats.gold", function(player, old, new)
+        if new < 0 then
+            return false, "Gold cannot be negative"
+        end
+        if new > 10000 then
+            return false, "Maximum gold is 10000"
+        end
+        return true, new
+    end)
 
 #### `DataVault.requestSave()`
 
@@ -246,10 +243,8 @@ Forces saving of all "dirty" objects (those with `autoSave = false` that have be
 
 **Example:**
 
-```lua
--- After batch updates
-DataVault.requestSave()
-```
+    -- After batch updates
+    DataVault.requestSave()
 
 ### Object Methods (Profile and GlobalObject)
 
@@ -257,36 +252,30 @@ All methods below are available for both `Profile` and `GlobalObject` objects.
 
 #### `:get(path)`
 
-Returns the value at the specified path.
+Returns the value at the specified path. If the path doesn't exist, returns `nil`.
 
 **Parameters:**
 - `path` (string) – field path.
 
-**Returns:** value at path or `nil` if path doesn't exist.
+**Returns:** value at path or `nil`.
 
-**Example:**
+**Examples:**
 
-```lua
-local gold = profile:get("stats.gold")
-local itemName = profile:get("inventory.items.2.name")
-```
+    local gold = profile:get("stats.gold")
+    local itemName = profile:get("inventory.items.2.name")
 
 #### `:set(path, value)`
 
-Sets the value at the specified path. Intermediate tables are created automatically if missing.
+Sets the value at the specified path. Intermediate tables are created automatically if missing. If a validator is registered for this path, it is called before writing; if validation fails, the value won't change.
 
 **Parameters:**
 - `path` (string) – field path.
 - `value` (any) – new value.
 
-If a validator is registered for this path, it's called before writing. If validation fails, the value won't change.
+**Examples:**
 
-**Example:**
-
-```lua
-profile:set("stats.gold", 500)
-profile:set("inventory.items.3", { id = 5, name = "Sword" })
-```
+    profile:set("stats.gold", 500)
+    profile:set("inventory.items.3", { id = 5, name = "Sword" })
 
 #### `:update(changes)`
 
@@ -297,13 +286,11 @@ Applies multiple changes at once. Useful for atomic updates.
 
 **Example:**
 
-```lua
-profile:update({
-    ["stats.gold"] = 1000,
-    ["stats.level"] = 5,
-    ["inventory.items.1.name"] = "New Sword"
-})
-```
+    profile:update({
+        ["stats.gold"] = 1000,
+        ["stats.level"] = 5,
+        ["inventory.items.1.name"] = "New Sword"
+    })
 
 #### `:increment(path, amount)`
 
@@ -313,12 +300,10 @@ Increments a numeric value at the specified path by the given amount. If the val
 - `path` (string) – field path.
 - `amount` (number) – increment amount (can be negative for decrement).
 
-**Example:**
+**Examples:**
 
-```lua
-profile:increment("stats.gold", 50)   -- add 50 gold
-profile:increment("stats.gold", -10)  -- remove 10 gold
-```
+    profile:increment("stats.gold", 50)   -- add 50 gold
+    profile:increment("stats.gold", -10)  -- remove 10 gold
 
 #### `:addToArray(path, value)`
 
@@ -330,9 +315,7 @@ Adds an element to an array at the specified path. If no array exists, it's crea
 
 **Example:**
 
-```lua
-profile:addToArray("inventory.items", { id = 3, name = "Potion" })
-```
+    profile:addToArray("inventory.items", { id = 3, name = "Potion" })
 
 #### `:addToSet(path, value)`
 
@@ -344,10 +327,8 @@ Adds an element to an array only if it doesn't already exist (strict equality `=
 
 **Example:**
 
-```lua
-profile:addToSet("achievements", "win_1")  -- adds
-profile:addToSet("achievements", "win_1")  -- ignored
-```
+    profile:addToSet("achievements", "win_1")  -- adds
+    profile:addToSet("achievements", "win_1")  -- ignored
 
 #### `:removeFromArray(path, predicate)`
 
@@ -359,17 +340,15 @@ Removes from the array all elements for which the `predicate` function returns `
 
 **Examples:**
 
-```lua
--- Remove item with id = 1
-profile:removeFromArray("inventory.items", function(item)
-    return item.id == 1
-end)
+    -- Remove item with id = 1
+    profile:removeFromArray("inventory.items", function(item)
+        return item.id == 1
+    end)
 
--- Remove all potions
-profile:removeFromArray("inventory.items", function(item)
-    return item.type == "potion"
-end)
-```
+    -- Remove all potions
+    profile:removeFromArray("inventory.items", function(item)
+        return item.type == "potion"
+    end)
 
 #### `:save()`
 
@@ -377,11 +356,9 @@ Forces saving the object to DataStore, even if auto‑save is disabled. The obje
 
 **Example:**
 
-```lua
-if profile.dirty then
-    profile:save()
-end
-```
+    if profile.dirty then
+        profile:save()
+    end
 
 #### `:setAutoSave(enabled)`
 
@@ -392,12 +369,10 @@ Enables or disables auto‑save for this object.
 
 **Example:**
 
-```lua
-profile:setAutoSave(false)   -- disable for batch operations
--- perform many changes
-profile:save()               -- save manually
-profile:setAutoSave(true)    -- re-enable
-```
+    profile:setAutoSave(false)   -- disable for batch operations
+    -- perform many changes
+    profile:save()               -- save manually
+    profile:setAutoSave(true)    -- re-enable
 
 ---
 
@@ -407,9 +382,7 @@ Client functions are available in any `LocalScript` (e.g., `StarterPlayerScripts
 
 Require the module on the client as well:
 
-```lua
-local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
-```
+    local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
 
 ### Data Access Functions
 
@@ -421,10 +394,8 @@ Returns a complete copy of the current profile data cached on the client. Useful
 
 **Example:**
 
-```lua
-local allData = DataVault.getData()
-print("Gold:", allData.stats.gold)
-```
+    local allData = DataVault.getData()
+    print("Gold:", allData.stats.gold)
 
 #### `DataVault.getValue(path)`
 
@@ -437,10 +408,8 @@ Returns the value at the specified path from the local cache. Faster than `getDa
 
 **Example:**
 
-```lua
-local gold = DataVault.getValue("stats.gold")
-print("Current gold:", gold)
-```
+    local gold = DataVault.getValue("stats.gold")
+    print("Current gold:", gold)
 
 ### Subscribing to Changes
 
@@ -454,12 +423,10 @@ Subscribes to changes at the specified path. On every data update from the serve
 
 **Example:**
 
-```lua
-DataVault.subscribe("stats.gold", function(newGold, oldGold)
-    print("Gold changed:", oldGold, "→", newGold)
-    -- Update UI
-end)
-```
+    DataVault.subscribe("stats.gold", function(newGold, oldGold)
+        print("Gold changed:", oldGold, "→", newGold)
+        -- Update UI
+    end)
 
 ### Sending Requests
 
@@ -475,9 +442,7 @@ Request to set a value at the specified path.
 
 **Example:**
 
-```lua
-DataVault.requestSet("stats.gold", 500)
-```
+    DataVault.requestSet("stats.gold", 500)
 
 #### `DataVault.requestIncrement(path, amount)`
 
@@ -489,9 +454,7 @@ Request to increment a numeric value.
 
 **Example:**
 
-```lua
-DataVault.requestIncrement("stats.gold", 10)
-```
+    DataVault.requestIncrement("stats.gold", 10)
 
 #### `DataVault.requestAddToArray(path, value)`
 
@@ -503,9 +466,7 @@ Request to add an element to an array.
 
 **Example:**
 
-```lua
-DataVault.requestAddToArray("inventory.items", { id = 3, name = "Potion" })
-```
+    DataVault.requestAddToArray("inventory.items", { id = 3, name = "Potion" })
 
 #### `DataVault.requestAddToSet(path, value)`
 
@@ -517,9 +478,7 @@ Request to add an element to a set (no duplicates). On the server, this uses `ad
 
 **Example:**
 
-```lua
-DataVault.requestAddToSet("achievements", "win_1")
-```
+    DataVault.requestAddToSet("achievements", "win_1")
 
 #### `DataVault.requestRemoveFromArray(path, value)`
 
@@ -531,19 +490,15 @@ Request to remove an element from an array. On the server, comparison is by valu
 
 **Example:**
 
-```lua
-DataVault.requestRemoveFromArray("inventory.items", { name = "Potion" })
-```
+    DataVault.requestRemoveFromArray("inventory.items", { name = "Potion" })
 
 ### Error Handling
 
 Clients receive errors from the server via the `DataVaultError` RemoteEvent.
 
-```lua
-game.ReplicatedStorage.DataVaultError.OnClientEvent:Connect(function(message)
-    warn("DataVault error:", message)
-end)
-```
+    game.ReplicatedStorage.DataVaultError.OnClientEvent:Connect(function(message)
+        warn("DataVault error:", message)
+    end)
 
 ---
 
@@ -553,130 +508,116 @@ end)
 
 **Server** (`ServerScriptService`):
 
-```lua
-local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
+    local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
 
-game.Players.PlayerAdded:Connect(function(player)
-    local profile = DataVault.getProfile(player, { gold = 100, level = 1 }, true)
-    print(player.Name, "gold:", profile:get("gold"))
-end)
-```
+    game.Players.PlayerAdded:Connect(function(player)
+        local profile = DataVault.getProfile(player, { gold = 100, level = 1 }, true)
+        print(player.Name, "gold:", profile:get("gold"))
+    end)
 
 **Client** (`StarterPlayerScripts`):
 
-```lua
-local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
+    local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
 
-DataVault.subscribe("gold", function(newGold)
-    print("Your gold:", newGold)
-end)
+    DataVault.subscribe("gold", function(newGold)
+        print("Your gold:", newGold)
+    end)
 
--- Pressing E adds 5 gold
-game:GetService("UserInputService").InputBegan:Connect(function(input)
-    if input.KeyCode == Enum.KeyCode.E then
-        DataVault.requestIncrement("gold", 5)
-    end
-end)
-```
+    -- Pressing E adds 5 gold
+    game:GetService("UserInputService").InputBegan:Connect(function(input)
+        if input.KeyCode == Enum.KeyCode.E then
+            DataVault.requestIncrement("gold", 5)
+        end
+    end)
 
 ### Inventory and Quests
 
 **Server:**
 
-```lua
-game.Players.PlayerAdded:Connect(function(player)
-    local default = {
-        inventory = { items = {}, sword = { damage = 10 } },
-        quests = {}
-    }
-    local profile = DataVault.getProfile(player, default, true)
+    game.Players.PlayerAdded:Connect(function(player)
+        local default = {
+            inventory = { items = {}, sword = { damage = 10 } },
+            quests = {}
+        }
+        local profile = DataVault.getProfile(player, default, true)
 
-    -- Give starter sword if inventory empty
-    if #profile:get("inventory.items") == 0 then
-        profile:addToArray("inventory.items", { name = "Sword", id = 1, type = "weapon" })
-    end
+        -- Give starter sword if inventory empty
+        if #profile:get("inventory.items") == 0 then
+            profile:addToArray("inventory.items", { name = "Sword", id = 1, type = "weapon" })
+        end
 
-    -- Create first quest if missing
-    if not profile:get("quests.first") then
-        profile:set("quests.first", { name = "Kill 10 monsters", progress = 0 })
-    end
-end)
-```
+        -- Create first quest if missing
+        if not profile:get("quests.first") then
+            profile:set("quests.first", { name = "Kill 10 monsters", progress = 0 })
+        end
+    end)
 
 **Client:**
 
-```lua
-DataVault.subscribe("inventory.items", function(items)
-    print("Items in inventory:", #items)
-end)
+    DataVault.subscribe("inventory.items", function(items)
+        print("Items in inventory:", #items)
+    end)
 
--- Use potion (remove by name)
-DataVault.requestRemoveFromArray("inventory.items", { name = "Potion" })
-```
+    -- Use potion (remove by name)
+    DataVault.requestRemoveFromArray("inventory.items", { name = "Potion" })
 
 ### Global Admin List
 
 **Server** (e.g., initialization script):
 
-```lua
-local admins = DataVault.getGlobal("Admins", { list = {} }, true)
+    local admins = DataVault.getGlobal("Admins", { list = {} }, true)
 
--- Add admin (e.g., from config)
-admins:addToSet("list", "KrasilLito")
+    -- Add admin (e.g., from config)
+    admins:addToSet("list", "KrasilLito")
 
-game.Players.PlayerAdded:Connect(function(player)
-    if table.find(admins:get("list") or {}, player.Name) then
-        print(player.Name, "is an admin")
-        -- Grant admin privileges
-    end
-end)
-```
+    game.Players.PlayerAdded:Connect(function(player)
+        if table.find(admins:get("list") or {}, player.Name) then
+            print(player.Name, "is an admin")
+            -- Grant admin privileges
+        end
+    end)
 
 ### Validation and Protection
 
 **Server:**
 
-```lua
-DataVault.registerValidator("stats.gold", function(player, old, new)
-    if type(new) ~= "number" then
-        return false, "Value must be a number"
-    end
-    if new < 0 then
-        return false, "Gold cannot be negative"
-    end
-    if new > 10000 then
-        return false, "Maximum gold is 10000"
-    end
-    return true, new
-end)
+    DataVault.registerValidator("stats.gold", function(player, old, new)
+        if type(new) ~= "number" then
+            return false, "Value must be a number"
+        end
+        if new < 0 then
+            return false, "Gold cannot be negative"
+        end
+        if new > 10000 then
+            return false, "Maximum gold is 10000"
+        end
+        return true, new
+    end)
 
-DataVault.registerValidator("stats.level", function(player, old, new)
-    if new > 100 then
-        return false, "Maximum level is 100"
-    end
-    return true, new
-end)
-```
+    DataVault.registerValidator("stats.level", function(player, old, new)
+        if new > 100 then
+            return false, "Maximum level is 100"
+        end
+        return true, new
+    end)
 
 ### Working with Arrays and Sets
 
 **Server:**
 
-```lua
--- Unique achievements (Set)
-profile:addToSet("achievements", "win_1")  -- adds
-profile:addToSet("achievements", "win_1")  -- ignored
+    -- Unique achievements (Set)
+    profile:addToSet("achievements", "win_1")  -- adds
+    profile:addToSet("achievements", "win_1")  -- ignored
 
--- Remove all potions from inventory
-profile:removeFromArray("inventory.items", function(item)
-    return item.type == "potion"
-end)
+    -- Remove all potions from inventory
+    profile:removeFromArray("inventory.items", function(item)
+        return item.type == "potion"
+    end)
 
--- Remove item with specific id
-profile:removeFromArray("inventory.items", function(item)
-    return item.id == 3
-end)
-```
+    -- Remove item with specific id
+    profile:removeFromArray("inventory.items", function(item)
+        return item.id == 3
+    end)
 
 ---
 
@@ -723,30 +664,22 @@ We welcome community contributions! To report bugs, suggest improvements, or add
 1. **Fork** the repository on GitHub.
 2. **Clone** your fork locally:
 
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/DataVaultPro.git
-   cd DataVaultPro
-   ```
+       git clone https://github.com/YOUR_USERNAME/DataVaultPro.git
+       cd DataVaultPro
 
 3. **Create a new branch** for your changes:
 
-   ```bash
-   git checkout -b feature/feature-name
-   ```
+       git checkout -b feature/feature-name
 
 4. Make changes to the code and add comments where necessary.
 5. **Commit** changes with a clear message:
 
-   ```bash
-   git add .
-   git commit -m "Added feature: ..."
-   ```
+       git add .
+       git commit -m "Added feature: ..."
 
 6. **Push** the branch to your fork:
 
-   ```bash
-   git push origin feature/feature-name
-   ```
+       git push origin feature/feature-name
 
 7. Open a **Pull Request** on GitHub from your branch to the main repository, explaining your changes in detail.
 
