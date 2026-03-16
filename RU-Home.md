@@ -5,9 +5,7 @@
 > **Расположение модуля:** `ReplicatedStorage → DefaultVault Pro → LibrarySettings`  
 > После установки доступ к модулю осуществляется через:
 > 
-> ```lua
-> local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
-> ```
+>     local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
 
 ---
 
@@ -28,7 +26,16 @@
    3.7. [Асинхронное сохранение](#асинхронное-сохранение)
 4. [Серверное API](#серверное-api)  
    4.1. [Глобальные функции](#глобальные-функции)  
-   4.2. [Методы объектов](#методы-объектов)
+   4.2. [Методы объектов](#методы-объектов)  
+       - [`:get(path)`](#getpath)  
+       - [`:set(path, value)`](#setpath-value)  
+       - [`:update(changes)`](#updatechanges)  
+       - [`:increment(path, amount)`](#incrementpath-amount)  
+       - [`:addToArray(path, value)`](#addtoarraypath-value)  
+       - [`:addToSet(path, value)`](#addtosetpath-value)  
+       - [`:removeFromArray(path, predicate)`](#removefromarraypath-predicate)  
+       - [`:save()`](#save)  
+       - [`:setAutoSave(enabled)`](#setautosaveenabled)
 5. [Клиентское API](#клиентское-api)  
    5.1. [Функции для работы с данными](#функции-для-работы-с-данными)  
    5.2. [Подписка на изменения](#подписка-на-изменения)  
@@ -139,9 +146,7 @@
 
 Сигнатура валидатора:
 
-```lua
-function(player, oldValue, newValue) → (ok, newValueOrError)
-```
+    function(player, oldValue, newValue) → (ok, newValueOrError)
 
 - `player` – объект игрока (только для профилей; для глобалов может быть `nil`).
 - `oldValue` – текущее значение.
@@ -173,9 +178,7 @@ function(player, oldValue, newValue) → (ok, newValueOrError)
 Все серверные функции и методы доступны только в скриптах, выполняющихся на сервере (например, в `ServerScriptService`).  
 Для использования модуля подключите его в начале скрипта:
 
-```lua
-local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
-```
+    local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
 
 ### Глобальные функции
 
@@ -192,14 +195,12 @@ local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySett
 
 **Пример:**
 
-```lua
-local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
+    local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
 
-game.Players.PlayerAdded:Connect(function(player)
-    local profile = DataVault.getProfile(player, { gold = 0, level = 1 }, true)
-    print("Профиль загружен для", player.Name)
-end)
-```
+    game.Players.PlayerAdded:Connect(function(player)
+        local profile = DataVault.getProfile(player, { gold = 0, level = 1 }, true)
+        print("Профиль загружен для", player.Name)
+    end)
 
 #### `DataVault.getGlobal(name, defaultData, autoSave)`
 
@@ -214,9 +215,7 @@ end)
 
 **Пример:**
 
-```lua
-local settings = DataVault.getGlobal("GameSettings", { volume = 50, difficulty = "normal" }, true)
-```
+    local settings = DataVault.getGlobal("GameSettings", { volume = 50, difficulty = "normal" }, true)
 
 #### `DataVault.registerValidator(path, validator)`
 
@@ -228,17 +227,15 @@ local settings = DataVault.getGlobal("GameSettings", { volume = 50, difficulty =
 
 **Пример:**
 
-```lua
-DataVault.registerValidator("stats.gold", function(player, old, new)
-    if new < 0 then
-        return false, "Золото не может быть отрицательным"
-    end
-    if new > 10000 then
-        return false, "Максимальное золото – 10000"
-    end
-    return true, new
-end)
-```
+    DataVault.registerValidator("stats.gold", function(player, old, new)
+        if new < 0 then
+            return false, "Золото не может быть отрицательным"
+        end
+        if new > 10000 then
+            return false, "Максимальное золото – 10000"
+        end
+        return true, new
+    end)
 
 #### `DataVault.requestSave()`
 
@@ -246,10 +243,8 @@ end)
 
 **Пример:**
 
-```lua
--- После пакетного обновления
-DataVault.requestSave()
-```
+    -- После пакетного обновления
+    DataVault.requestSave()
 
 ### Методы объектов (Profile и GlobalObject)
 
@@ -257,36 +252,30 @@ DataVault.requestSave()
 
 #### `:get(path)`
 
-Возвращает значение по указанному пути.
+Возвращает значение по указанному пути. Если путь не существует, возвращает `nil`.
 
 **Параметры:**
 - `path` (string) – путь к полю.
 
-**Возвращает:** значение по пути или `nil`, если путь не существует.
+**Возвращает:** значение по пути или `nil`.
 
-**Пример:**
+**Примеры:**
 
-```lua
-local gold = profile:get("stats.gold")
-local itemName = profile:get("inventory.items.2.name")
-```
+    local gold = profile:get("stats.gold")
+    local itemName = profile:get("inventory.items.2.name")
 
 #### `:set(path, value)`
 
-Устанавливает значение по указанному пути. Если промежуточные таблицы не существуют, они будут созданы автоматически.
+Устанавливает значение по указанному пути. Если промежуточные таблицы не существуют, они будут созданы автоматически. Если для пути зарегистрирован валидатор, он вызывается перед записью; при ошибке значение не изменится.
 
 **Параметры:**
 - `path` (string) – путь к полю.
 - `value` (any) – новое значение.
 
-Если для данного пути зарегистрирован валидатор, он будет вызван перед записью. Если валидатор возвращает ошибку, значение не изменится.
+**Примеры:**
 
-**Пример:**
-
-```lua
-profile:set("stats.gold", 500)
-profile:set("inventory.items.3", { id = 5, name = "Меч" })
-```
+    profile:set("stats.gold", 500)
+    profile:set("inventory.items.3", { id = 5, name = "Меч" })
 
 #### `:update(changes)`
 
@@ -297,13 +286,11 @@ profile:set("inventory.items.3", { id = 5, name = "Меч" })
 
 **Пример:**
 
-```lua
-profile:update({
-    ["stats.gold"] = 1000,
-    ["stats.level"] = 5,
-    ["inventory.items.1.name"] = "Новый меч"
-})
-```
+    profile:update({
+        ["stats.gold"] = 1000,
+        ["stats.level"] = 5,
+        ["inventory.items.1.name"] = "Новый меч"
+    })
 
 #### `:increment(path, amount)`
 
@@ -313,12 +300,10 @@ profile:update({
 - `path` (string) – путь к полю.
 - `amount` (number) – величина приращения (может быть отрицательной для уменьшения).
 
-**Пример:**
+**Примеры:**
 
-```lua
-profile:increment("stats.gold", 50)   -- добавить 50 золота
-profile:increment("stats.gold", -10)  -- снять 10 золота
-```
+    profile:increment("stats.gold", 50)   -- добавить 50 золота
+    profile:increment("stats.gold", -10)  -- снять 10 золота
 
 #### `:addToArray(path, value)`
 
@@ -330,9 +315,7 @@ profile:increment("stats.gold", -10)  -- снять 10 золота
 
 **Пример:**
 
-```lua
-profile:addToArray("inventory.items", { id = 3, name = "Зелье" })
-```
+    profile:addToArray("inventory.items", { id = 3, name = "Зелье" })
 
 #### `:addToSet(path, value)`
 
@@ -344,10 +327,8 @@ profile:addToArray("inventory.items", { id = 3, name = "Зелье" })
 
 **Пример:**
 
-```lua
-profile:addToSet("achievements", "win_1")  -- добавится
-profile:addToSet("achievements", "win_1")  -- проигнорируется
-```
+    profile:addToSet("achievements", "win_1")  -- добавится
+    profile:addToSet("achievements", "win_1")  -- проигнорируется
 
 #### `:removeFromArray(path, predicate)`
 
@@ -359,17 +340,15 @@ profile:addToSet("achievements", "win_1")  -- проигнорируется
 
 **Примеры:**
 
-```lua
--- Удалить предмет с id = 1
-profile:removeFromArray("inventory.items", function(item)
-    return item.id == 1
-end)
+    -- Удалить предмет с id = 1
+    profile:removeFromArray("inventory.items", function(item)
+        return item.id == 1
+    end)
 
--- Удалить все зелья
-profile:removeFromArray("inventory.items", function(item)
-    return item.type == "potion"
-end)
-```
+    -- Удалить все зелья
+    profile:removeFromArray("inventory.items", function(item)
+        return item.type == "potion"
+    end)
 
 #### `:save()`
 
@@ -377,11 +356,9 @@ end)
 
 **Пример:**
 
-```lua
-if profile.dirty then
-    profile:save()
-end
-```
+    if profile.dirty then
+        profile:save()
+    end
 
 #### `:setAutoSave(enabled)`
 
@@ -392,12 +369,10 @@ end
 
 **Пример:**
 
-```lua
-profile:setAutoSave(false)   -- отключаем автосохранение для пакетных операций
--- выполняем много изменений
-profile:save()               -- сохраняем вручную
-profile:setAutoSave(true)    -- возвращаем автосохранение
-```
+    profile:setAutoSave(false)   -- отключаем автосохранение для пакетных операций
+    -- выполняем много изменений
+    profile:save()               -- сохраняем вручную
+    profile:setAutoSave(true)    -- возвращаем автосохранение
 
 ---
 
@@ -407,9 +382,7 @@ profile:setAutoSave(true)    -- возвращаем автосохранени�
 
 Подключите модуль и на клиенте:
 
-```lua
-local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
-```
+    local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
 
 ### Функции для работы с данными
 
@@ -421,10 +394,8 @@ local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySett
 
 **Пример:**
 
-```lua
-local allData = DataVault.getData()
-print("Золото:", allData.stats.gold)
-```
+    local allData = DataVault.getData()
+    print("Золото:", allData.stats.gold)
 
 #### `DataVault.getValue(path)`
 
@@ -437,10 +408,8 @@ print("Золото:", allData.stats.gold)
 
 **Пример:**
 
-```lua
-local gold = DataVault.getValue("stats.gold")
-print("Текущее золото:", gold)
-```
+    local gold = DataVault.getValue("stats.gold")
+    print("Текущее золото:", gold)
 
 ### Подписка на изменения
 
@@ -454,12 +423,10 @@ print("Текущее золото:", gold)
 
 **Пример:**
 
-```lua
-DataVault.subscribe("stats.gold", function(newGold, oldGold)
-    print("Золото изменилось:", oldGold, "→", newGold)
-    -- Обновить UI
-end)
-```
+    DataVault.subscribe("stats.gold", function(newGold, oldGold)
+        print("Золото изменилось:", oldGold, "→", newGold)
+        -- Обновить UI
+    end)
 
 ### Отправка запросов
 
@@ -475,9 +442,7 @@ end)
 
 **Пример:**
 
-```lua
-DataVault.requestSet("stats.gold", 500)
-```
+    DataVault.requestSet("stats.gold", 500)
 
 #### `DataVault.requestIncrement(path, amount)`
 
@@ -489,9 +454,7 @@ DataVault.requestSet("stats.gold", 500)
 
 **Пример:**
 
-```lua
-DataVault.requestIncrement("stats.gold", 10)
-```
+    DataVault.requestIncrement("stats.gold", 10)
 
 #### `DataVault.requestAddToArray(path, value)`
 
@@ -503,9 +466,7 @@ DataVault.requestIncrement("stats.gold", 10)
 
 **Пример:**
 
-```lua
-DataVault.requestAddToArray("inventory.items", { id = 3, name = "Зелье" })
-```
+    DataVault.requestAddToArray("inventory.items", { id = 3, name = "Зелье" })
 
 #### `DataVault.requestAddToSet(path, value)`
 
@@ -517,9 +478,7 @@ DataVault.requestAddToArray("inventory.items", { id = 3, name = "Зелье" })
 
 **Пример:**
 
-```lua
-DataVault.requestAddToSet("achievements", "win_1")
-```
+    DataVault.requestAddToSet("achievements", "win_1")
 
 #### `DataVault.requestRemoveFromArray(path, value)`
 
@@ -531,19 +490,15 @@ DataVault.requestAddToSet("achievements", "win_1")
 
 **Пример:**
 
-```lua
-DataVault.requestRemoveFromArray("inventory.items", { name = "Зелье" })
-```
+    DataVault.requestRemoveFromArray("inventory.items", { name = "Зелье" })
 
 ### Обработка ошибок
 
 Клиент может получать ошибки от сервера через RemoteEvent `DataVaultError`.
 
-```lua
-game.ReplicatedStorage.DataVaultError.OnClientEvent:Connect(function(message)
-    warn("Ошибка DataVault:", message)
-end)
-```
+    game.ReplicatedStorage.DataVaultError.OnClientEvent:Connect(function(message)
+        warn("Ошибка DataVault:", message)
+    end)
 
 ---
 
@@ -551,132 +506,118 @@ end)
 
 ### Базовый профиль игрока
 
-**Сервер** (`ServerScriptService`):
+**Сервер (ServerScriptService):**
 
-```lua
-local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
+    local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
 
-game.Players.PlayerAdded:Connect(function(player)
-    local profile = DataVault.getProfile(player, { gold = 100, level = 1 }, true)
-    print(player.Name, "золото:", profile:get("gold"))
-end)
-```
+    game.Players.PlayerAdded:Connect(function(player)
+        local profile = DataVault.getProfile(player, { gold = 100, level = 1 }, true)
+        print(player.Name, "золото:", profile:get("gold"))
+    end)
 
-**Клиент** (`StarterPlayerScripts`):
+**Клиент (StarterPlayerScripts):**
 
-```lua
-local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
+    local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)
 
-DataVault.subscribe("gold", function(newGold)
-    print("Ваше золото:", newGold)
-end)
+    DataVault.subscribe("gold", function(newGold)
+        print("Ваше золото:", newGold)
+    end)
 
--- Нажатие клавиши E добавляет 5 золота
-game:GetService("UserInputService").InputBegan:Connect(function(input)
-    if input.KeyCode == Enum.KeyCode.E then
-        DataVault.requestIncrement("gold", 5)
-    end
-end)
-```
+    -- Нажатие клавиши E добавляет 5 золота
+    game:GetService("UserInputService").InputBegan:Connect(function(input)
+        if input.KeyCode == Enum.KeyCode.E then
+            DataVault.requestIncrement("gold", 5)
+        end
+    end)
 
 ### Инвентарь и квесты
 
 **Сервер:**
 
-```lua
-game.Players.PlayerAdded:Connect(function(player)
-    local default = {
-        inventory = { items = {}, sword = { damage = 10 } },
-        quests = {}
-    }
-    local profile = DataVault.getProfile(player, default, true)
+    game.Players.PlayerAdded:Connect(function(player)
+        local default = {
+            inventory = { items = {}, sword = { damage = 10 } },
+            quests = {}
+        }
+        local profile = DataVault.getProfile(player, default, true)
 
-    -- Если инвентарь пуст, выдаём стартовый меч
-    if #profile:get("inventory.items") == 0 then
-        profile:addToArray("inventory.items", { name = "Меч", id = 1, type = "weapon" })
-    end
+        -- Если инвентарь пуст, выдаём стартовый меч
+        if #profile:get("inventory.items") == 0 then
+            profile:addToArray("inventory.items", { name = "Меч", id = 1, type = "weapon" })
+        end
 
-    -- Если нет первого квеста, создаём его
-    if not profile:get("quests.first") then
-        profile:set("quests.first", { name = "Убить 10 монстров", progress = 0 })
-    end
-end)
-```
+        -- Если нет первого квеста, создаём его
+        if not profile:get("quests.first") then
+            profile:set("quests.first", { name = "Убить 10 монстров", progress = 0 })
+        end
+    end)
 
 **Клиент:**
 
-```lua
-DataVault.subscribe("inventory.items", function(items)
-    print("Предметов в инвентаре:", #items)
-end)
+    DataVault.subscribe("inventory.items", function(items)
+        print("Предметов в инвентаре:", #items)
+    end)
 
--- Использовать зелье (удалить по имени)
-DataVault.requestRemoveFromArray("inventory.items", { name = "Зелье" })
-```
+    -- Использовать зелье (удалить по имени)
+    DataVault.requestRemoveFromArray("inventory.items", { name = "Зелье" })
 
 ### Глобальный список администраторов
 
-**Сервер** (например, в скрипте инициализации):
+**Сервер (например, в скрипте инициализации):**
 
-```lua
-local admins = DataVault.getGlobal("Admins", { list = {} }, true)
+    local admins = DataVault.getGlobal("Admins", { list = {} }, true)
 
--- Добавить администратора (например, из конфигурации)
-admins:addToSet("list", "KrasilLito")
+    -- Добавить администратора (например, из конфигурации)
+    admins:addToSet("list", "KrasilLito")
 
-game.Players.PlayerAdded:Connect(function(player)
-    if table.find(admins:get("list") or {}, player.Name) then
-        print(player.Name, "является администратором")
-        -- Выдать админские привилегии
-    end
-end)
-```
+    game.Players.PlayerAdded:Connect(function(player)
+        if table.find(admins:get("list") or {}, player.Name) then
+            print(player.Name, "является администратором")
+            -- Выдать админские привилегии
+        end
+    end)
 
 ### Валидация и защита
 
 **Сервер:**
 
-```lua
-DataVault.registerValidator("stats.gold", function(player, old, new)
-    if type(new) ~= "number" then
-        return false, "Значение должно быть числом"
-    end
-    if new < 0 then
-        return false, "Золото не может быть отрицательным"
-    end
-    if new > 10000 then
-        return false, "Максимальное золото – 10000"
-    end
-    return true, new
-end)
+    DataVault.registerValidator("stats.gold", function(player, old, new)
+        if type(new) ~= "number" then
+            return false, "Значение должно быть числом"
+        end
+        if new < 0 then
+            return false, "Золото не может быть отрицательным"
+        end
+        if new > 10000 then
+            return false, "Максимальное золото – 10000"
+        end
+        return true, new
+    end)
 
-DataVault.registerValidator("stats.level", function(player, old, new)
-    if new > 100 then
-        return false, "Максимальный уровень – 100"
-    end
-    return true, new
-end)
-```
+    DataVault.registerValidator("stats.level", function(player, old, new)
+        if new > 100 then
+            return false, "Максимальный уровень – 100"
+        end
+        return true, new
+    end)
 
 ### Работа с массивами и множествами
 
 **Сервер:**
 
-```lua
--- Уникальные достижения (Set)
-profile:addToSet("achievements", "win_1")  -- добавится
-profile:addToSet("achievements", "win_1")  -- проигнорируется
+    -- Уникальные достижения (Set)
+    profile:addToSet("achievements", "win_1")  -- добавится
+    profile:addToSet("achievements", "win_1")  -- проигнорируется
 
--- Удалить все зелья из инвентаря
-profile:removeFromArray("inventory.items", function(item)
-    return item.type == "potion"
-end)
+    -- Удалить все зелья из инвентаря
+    profile:removeFromArray("inventory.items", function(item)
+        return item.type == "potion"
+    end)
 
--- Удалить предмет с конкретным id
-profile:removeFromArray("inventory.items", function(item)
-    return item.id == 3
-end)
-```
+    -- Удалить предмет с конкретным id
+    profile:removeFromArray("inventory.items", function(item)
+        return item.id == 3
+    end)
 
 ---
 
@@ -723,30 +664,23 @@ end)
 1. **Форкните** репозиторий на GitHub.
 2. **Клонируйте** свой форк локально:
 
-   ```bash
-   git clone https://github.com/ВАШ_АККАУНТ/DataVaultPro.git
-   cd DataVaultPro
-   ```
+       git clone https://github.com/ВАШ_АККАУНТ/DataVaultPro.git
+       cd DataVaultPro
 
 3. **Создайте новую ветку** для ваших изменений:
 
-   ```bash
-   git checkout -b feature/название-фичи
-   ```
+       git checkout -b feature/название-фичи
 
 4. Внесите изменения в код и обязательно добавьте комментарии, где это необходимо.
+
 5. **Закоммитьте** изменения с понятным сообщением:
 
-   ```bash
-   git add .
-   git commit -m "Добавлена возможность ..."
-   ```
+       git add .
+       git commit -m "Добавлена возможность ..."
 
 6. **Запушьте** ветку в свой форк:
 
-   ```bash
-   git push origin feature/название-фичи
-   ```https://github.com/KrasilLito/DataFramework/wiki/_new
+       git push origin feature/название-фичи
 
 7. Откройте **Pull Request** на GitHub из вашей ветки в основной репозиторий. В описании подробно объясните, что вы изменили и зачем.
 
