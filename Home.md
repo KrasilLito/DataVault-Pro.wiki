@@ -39,4 +39,4 @@
 
 ---
 
-© 2025 DataVault Pro – Documentation by KrasilLito (MIT License)
+© 2026 DataVault Pro – Documentation by KrasilLito (MIT License)
