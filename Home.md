@@ -1,3 +1,1 @@
-# Welcome to the DataFramework wiki!
-
-## Select documentation language
+🌐 **Language / Язык:** [English](/wiki) | [Русский](/wiki/RU-Home)
