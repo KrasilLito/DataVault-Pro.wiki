@@ -26,8 +26,6 @@
 5.  **Subscribe on client** –
     `DataVault.subscribe("gold", function(new) print("Gold:", new) end)`
 
-[Full installation guide →](Installation)
-
 ---
 
 ## 📌 Important Links
