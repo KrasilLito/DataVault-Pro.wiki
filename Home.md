@@ -17,7 +17,7 @@
 
 ## 🚀 Quick Start
 
-1.  **Install** – Get the model from [Roblox Library](LINK) or copy code into `ReplicatedStorage.DefaultVault Pro.LibrarySettings`.
+1.  **Install** – Get the model from [Roblox Library](https://create.roblox.com/store/asset/139972737359660/DataVault-Pro) or copy code into `ReplicatedStorage.DefaultVault Pro.LibrarySettings`.
 2.  **Enable DataStore** – `Game Settings → Security → Enable Studio Access to DataStore`.
 3.  **Require module** –
     `local DataVault = require(game.ReplicatedStorage["DefaultVault Pro"].LibrarySettings)`
