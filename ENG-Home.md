@@ -1,6 +1,6 @@
-# DataVault Pro – Official Documentation
+# SyntaxData – Official Documentation
 
-**DataVault Pro** is a professional data management module for Roblox that provides a reliable, secure, and high‑performance solution for working with DataStore. It automates profile loading and saving, client synchronization, data validation, and protection against abuse.
+**SyntaxData** is a professional data management module for Roblox that provides a reliable, secure, and high‑performance solution for working with DataStore. It automates profile loading and saving, client synchronization, data validation, and protection against abuse.
 
 > **Module location:** `ReplicatedStorage → DefaultVault Pro → LibrarySettings`  
 > After installation, access the module via:
@@ -689,7 +689,7 @@ Please follow the project's coding style and add tests if possible.
 
 ## Conclusion
 
-**DataVault Pro** provides Roblox developers with a powerful, secure, and convenient tool for data management. With its thoughtful architecture, flexible configuration, and comprehensive protection, it's suitable for projects of any scale – from small games to large multiplayer worlds.
+**SyntaxData** provides Roblox developers with a powerful, secure, and convenient tool for data management. With its thoughtful architecture, flexible configuration, and comprehensive protection, it's suitable for projects of any scale – from small games to large multiplayer worlds.
 
 If you have questions, found a bug, or want to suggest an improvement, create an **issue** in the [project repository](https://github.com/KrasilLito/DataVaultPro/issues). We appreciate your feedback!
 
